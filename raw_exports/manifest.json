@@ -95,7 +95,7 @@
       "behavior": "Copies each app's existing dist/ into hub\\site\\<slug>\\, rewrites root-absolute public asset references in HTML, CSS and JS to relative paths (so modules work under any path prefix, including GitHub Pages subpaths), injects the <hpf-hub-switcher> element and script into each app's index.html, and fails if any unresolved root-absolute asset reference or missing HTML link remains. App source is never edited by the build.",
       "generatedDir": "figma-dec\\hub\\site",
       "generatedFiles": 109,
-      "generatedBytes": 14181791,
+      "generatedBytes": 14138177,
       "generatedManifest": "figma-dec\\hub\\site\\manifest.json"
     },
     "switcher": {
@@ -119,7 +119,8 @@
         "hub-switcher.js: module hrefs were initially hard-coded as ../<slug>/, which resolved to /film/poster/ etc. from the two-level /film/30/ and /film/60/ routes (caught by audit_hub). Replaced with hrefs resolved from location.pathname so all six links return 200 from every module and from /site/<slug>/.",
         "hub-switcher.js: switched resolveBase from indexOf to lastIndexOf on /<slug>/ so parent subpaths containing a slug name still resolve accurately, and tucked the <=640px mobile tab into a compact bottom-right icon pill so it no longer overlaps body copy.",
         "build_site.mjs: fixed --rebuild on Windows Node 26 (execFileSync('npm.cmd') without shell threw EINVAL) by invoking ComSpec /d /s /c npm run build.",
-        "hub/index.html: changed MP4 download hrefs from ../outputs/... to outputs/... so links work under both localhost:4180 and GitHub Pages project subpaths; updated Three.js stack label to 0.180 / 0.188; wired [data-year] in the footer copyright."
+        "hub/index.html: changed MP4 download hrefs from ../outputs/... to outputs/... so links work under both localhost:4180 and GitHub Pages project subpaths; updated Three.js stack label to 0.180 / 0.188; wired [data-year] in the footer copyright.",
+        "01_social_studio/public/products/gob.webp: replaced placeholder poster cutout with a transparent Blender 5.3 Cycles (OPTIX, AgX - Punchy, 160 samples) render of HPF_Foldable_GOB_LED_Poster_HighPoly_Rigged_v2_Audited.blend mapped with 04_product_microsite/public/media/silk.webp (552x1440 RGBA WebP, 113,116 bytes)."
       ]
     }
   },

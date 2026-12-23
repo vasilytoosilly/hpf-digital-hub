@@ -71,7 +71,7 @@ Both film apps expose `window.__setFilmTime(t)` and `window.__pauseFilm()` for d
 
 ## Rebuilding & Assembling the Hub
 
-`hub/site/` is committed prebuilt (`109` files, `14,181,791` bytes). After editing any app under `raw_exports/`:
+`hub/site/` is committed prebuilt (`109` files, `14,138,177` bytes). After editing any app under `raw_exports/`:
 
 1. Install dependencies inside the edited app folder (if not already installed):
 
@@ -121,6 +121,7 @@ The workflow stages `hub/` (`index.html`, `hub.css`, `hub.js`, `assets/`, `site/
 - **`02_brand_kit/src/index.css`:** Added `width: 100%` to `.hero` to eliminate 267 px of horizontal overflow on 390 px mobile viewports.
 - **`04_product_microsite/src/index.css`:** Added `pointer-events: none` to `.wall::after` so the glow overlay stops intercepting clicks on the splicing buttons.
 - **`06_commercial_film_60s/src/titles.ts`:** Normalized connectivity-ring loop phase with `(((t-40)/2+i/3)%1+1)%1` to fix the negative `arc()` radius `IndexSizeError` at `t=39–40s`.
+- **`01_social_studio/public/products/gob.webp`:** Replaced the placeholder poster cutout with a transparent Cycles (`OPTIX`, `AgX - Punchy`, `160` samples) render of the audited rigged model (`HPF_Foldable_GOB_LED_Poster_HighPoly_Rigged_v2_Audited.blend`) using the `1:3` crimson silk screen graphic (`552×1440` RGBA WebP, `113,116` bytes — ~28% smaller and ~2.3× more pixels than the original `368×940` / `156,730` bytes).
 - **`hub/hub-switcher.js`:** Resolved links from `location.pathname` using `lastIndexOf("/" + slug + "/")` so all six routes work at any nesting depth (including `/film/30/`, `/site/film/60/`, and subpaths containing slug names); auto-hides in capture mode, clean film mode, open dialogs, modals, and fullscreen; compacts the tab into a bottom-right icon pill on `≤640px` mobile screens so it does not cover body text.
 - **`hub/build_site.mjs`:** Invokes `ComSpec /d /s /c npm run build` on Windows to avoid Node `EINVAL` when spawning `npm.cmd` without a shell.
 - **`hub/index.html`:** Uses relative `outputs/commercial_film/*.mp4` download links so downloads work both locally and on GitHub Pages project subpaths; corrected the Three.js stack label to `0.180 / 0.188`; wired `[data-year]` in the footer copyright.

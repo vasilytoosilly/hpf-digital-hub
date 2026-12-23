@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T08:38:21.935Z",
+  "generatedAt": "2026-12-23T09:47:35.009Z",
   "hub": "HPF® Digital Hub",
   "apps": [
     {
@@ -28,7 +28,7 @@
       "title": "Social Studio",
       "url": "/site/studio/",
       "files": 30,
-      "bytes": 1083435,
+      "bytes": 1039821,
       "rewrites": {
         "html": 3,
         "css": 5,
