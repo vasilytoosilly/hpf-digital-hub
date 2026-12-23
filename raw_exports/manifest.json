@@ -1,0 +1,226 @@
+{
+  "generatedAt": "2026-12-23",
+  "sourceDirectory": "C:\\Users\\USER\\Downloads\\Kinata\\Foldable GOB LED Poster\\figma-dec",
+  "rawExportsDirectory": "C:\\Users\\USER\\Downloads\\Kinata\\Foldable GOB LED Poster\\figma-dec\\raw_exports",
+  "archivesProcessed": 5,
+  "mappings": [
+    {
+      "zip": "code.zip",
+      "folder": "06_commercial_film_60s",
+      "category": "commercial_film",
+      "module": "Commercial Film 60s",
+      "title": "Foldable GOB LED Poster — 60s Commercial Film",
+      "durationSeconds": 60,
+      "aspectRatios": ["3:4", "16:9", "9:16"],
+      "three": true,
+      "controlHooks": ["window.__setFilmTime", "window.__pauseFilm"],
+      "notes": "Eight-act Three.js product film; 60-second timeline with 3:4 (1080x1440), 16:9 (1920x1080), and 9:16 (1080x1920) formats."
+    },
+    {
+      "zip": "code (1).zip",
+      "folder": "05_commercial_film_30s",
+      "category": "commercial_film",
+      "module": "Commercial Film 30s",
+      "title": "Smart Display. Powerful Impact. — 30s Commercial Film",
+      "durationSeconds": 30,
+      "aspectRatios": ["3:4", "16:9", "9:16"],
+      "three": true,
+      "controlHooks": ["window.__setFilmTime", "window.__pauseFilm"],
+      "notes": "Six five-second acts in a Three.js studio; includes in-app footage upload and MP4 export. No Film 1 / Film 2 switcher."
+    },
+    {
+      "zip": "code (2).zip",
+      "folder": "04_product_microsite",
+      "category": "web_app_module",
+      "module": "Foldable GOB LED Poster Microsite",
+      "title": "HPF Foldable GOB LED Poster Microsite — Brighter Together",
+      "features": ["bilingual EN/ID content", "editable media/site copy", "product story", "specs and quote request"],
+      "notes": "Static-index.html Figma export had unresolved title/lang placeholders; source title identified the microsite."
+    },
+    {
+      "zip": "code (3).zip",
+      "folder": "01_social_studio",
+      "category": "web_app_module",
+      "module": "Social Media Studio",
+      "title": "HPF Social Studio",
+      "features": ["poster editor", "formats 4:5, 9:16, 1:1, 16:9", "EN/ID copy", "QR code export"],
+      "notes": "Title in index.html and App.tsx identifies Social Studio."
+    },
+    {
+      "zip": "code (4).zip",
+      "folder": "02_brand_kit",
+      "category": "web_app_module",
+      "module": "Living Brand Kit Portal",
+      "title": "HPF — Living Brand Kit",
+      "features": ["brand core and voice", "logo system", "color palette lab", "typography", "co-branding and QR", "applications"],
+      "notes": "Title in index.html identifies Living Brand Kit; source imports qrcode.react and fflate."
+    }
+  ],
+  "absentCategories": {
+    "led_signage_loops": "No 1U/1:3 V1–V8 poster or 2U–6U S1–S3 spliced multi-unit signage project found.",
+    "led_splicing_calculator": "No standalone LED Splicing Calculator archive found.",
+    "commercial_film_15s": "No 15-second commercial film archive found; the only film archives are 30s (code (1).zip) and 60s (code.zip)."
+  },
+  "localDeployment": {
+    "server": "figma-dec\\_work\\render-tools\\serve_local.mjs",
+    "note": "Legacy per-project deployment kept as a fallback: one Node static server exposing each project's built dist/ on its own port (4173-4177) with SPA fallback, correct MIME types, no-cache/ETag headers and Range support. The primary deployment is the unified hub on port 4180 (see hub).",
+    "urls": {
+      "01_social_studio": "http://127.0.0.1:4173/",
+      "02_brand_kit": "http://127.0.0.1:4174/",
+      "04_product_microsite": "http://127.0.0.1:4175/",
+      "05_commercial_film_30s": "http://127.0.0.1:4176/",
+      "06_commercial_film_60s": "http://127.0.0.1:4177/"
+    }
+  },
+  "hub": {
+    "name": "HPF® Digital Hub",
+    "url": "http://127.0.0.1:4180/",
+    "server": "figma-dec\\hub\\serve_site.mjs",
+    "builder": "figma-dec\\hub\\build_site.mjs",
+    "port": 4180,
+    "host": "127.0.0.1",
+    "theme": "Dark HPF-branded landing page: black/crimson #ed1835, Inter + IBM Plex Mono, sticky top navigation, hero, five module cards with previews, deliverables section with MP4 downloads, responsive down to 390px.",
+    "routes": {
+      "/": "Hub landing page (figma-dec\\hub\\index.html)",
+      "/poster/": "04_product_microsite",
+      "/studio/": "01_social_studio",
+      "/brand/": "02_brand_kit",
+      "/film/30/": "05_commercial_film_30s",
+      "/film/60/": "06_commercial_film_60s",
+      "/site/<slug>/": "Portable copy of the same five modules (hub\\site\\<slug>\\), used by the landing page links",
+      "/outputs/commercial_film/*.mp4": "Rendered film deliverables (Range-capable video/mp4)"
+    },
+    "build": {
+      "command": "node figma-dec/hub/build_site.mjs [--rebuild] [--only=slug,...]",
+      "behavior": "Copies each app's existing dist/ into hub\\site\\<slug>\\, rewrites root-absolute public asset references in HTML, CSS and JS to relative paths (so modules work under any path prefix, including GitHub Pages subpaths), injects the <hpf-hub-switcher> element and script into each app's index.html, and fails if any unresolved root-absolute asset reference or missing HTML link remains. App source is never edited by the build.",
+      "generatedDir": "figma-dec\\hub\\site",
+      "generatedFiles": 109,
+      "generatedBytes": 14181791,
+      "generatedManifest": "figma-dec\\hub\\site\\manifest.json"
+    },
+    "switcher": {
+      "file": "figma-dec\\hub\\hub-switcher.js",
+      "element": "<hpf-hub-switcher data-slug=\"...\">",
+      "form": "Shadow DOM custom element: fixed right-edge vertical tab opening a panel with Hub Home and the five modules; current module highlighted; links resolved from location.pathname so they work at /studio/, /film/30/, /site/film/30/ and GitHub Pages base paths.",
+      "autoHide": "Hidden while main.clean or main.player.clean (film clean/capture mode), .studio.capture (Social Studio capture mode), dialog[open] (quote drawer, film export/upload dialogs, brand asset dialogs, studio template library), [aria-modal='true'], or document.fullscreenElement is set. Escape closes the panel.",
+      "isolation": "Custom element + shadow DOM keep host-app selectors and button counts untouched."
+    },
+    "downloads": {
+      "30s": "outputs/commercial_film/HPF_Film_30s_3x4.mp4",
+      "60s": "outputs/commercial_film/HPF_Film_60s_3x4.mp4"
+    },
+    "audit": {
+      "hubSuite": "_work\\audit\\audit-hub.json",
+      "hubSuiteResult": "54/54 checks passed across the landing page and all five prefixed modules: 200s and no console/page/network errors, landing links/anchors/downloads, fonts and images, mobile menu, switcher mount/open/links/current-item on every module, Social Studio capture-mode hiding and PNG export, Brand Kit Asset Library links and Download Kit zip, Microsite splicing buttons and quote drawer, film hooks, H clean-mode hiding and 60s seek to 39.6s.",
+      "passiveRerun": "_work\\audit\\audit-passive-hub.json - all five modules on port 4180: correct titles/lang, zero console/page errors, zero HTTP >=400, zero failed requests, overflowX=0. (Microsite lazy images below the fold are pending until scrolled, as designed; audit_hub confirms all 8 load after scroll.)",
+      "interactionsRerun": "50/50 checks passed on port 4180 (_work\\audit\\audit-interactions-hub.json).",
+      "deepRerun": "47/47 checks passed on port 4180 (_work\\audit\\audit-deep-hub.json).",
+      "bugsFixed": [
+        "hub-switcher.js: module hrefs were initially hard-coded as ../<slug>/, which resolved to /film/poster/ etc. from the two-level /film/30/ and /film/60/ routes (caught by audit_hub). Replaced with hrefs resolved from location.pathname so all six links return 200 from every module and from /site/<slug>/.",
+        "hub-switcher.js: switched resolveBase from indexOf to lastIndexOf on /<slug>/ so parent subpaths containing a slug name still resolve accurately, and tucked the <=640px mobile tab into a compact bottom-right icon pill so it no longer overlaps body copy.",
+        "build_site.mjs: fixed --rebuild on Windows Node 26 (execFileSync('npm.cmd') without shell threw EINVAL) by invoking ComSpec /d /s /c npm run build.",
+        "hub/index.html: changed MP4 download hrefs from ../outputs/... to outputs/... so links work under both localhost:4180 and GitHub Pages project subpaths; updated Three.js stack label to 0.180 / 0.188; wired [data-year] in the footer copyright."
+      ]
+    }
+  },
+  "outputs": {
+    "commercialFilm": [
+      {
+        "file": "outputs\\commercial_film\\HPF_Film_30s_3x4.mp4",
+        "absolutePath": "C:\\Users\\USER\\Downloads\\Kinata\\Foldable GOB LED Poster\\figma-dec\\outputs\\commercial_film\\HPF_Film_30s_3x4.mp4",
+        "source": "05_commercial_film_30s",
+        "durationSeconds": 30.0,
+        "frames": 900,
+        "fps": "30/1",
+        "width": 1080,
+        "height": 1440,
+        "aspectRatio": "3:4",
+        "codec": "h264",
+        "profile": "High",
+        "pixFmt": "yuv420p",
+        "bitRate": 6057038,
+        "sizeBytes": 22713895,
+        "sha256": "0ba2ff7a59c6daa9765d93718dafb4effa7a001274d6e1350248ccf0b4557273",
+        "renderLog": "_work\\render-logs\\30s.json"
+      },
+      {
+        "file": "outputs\\commercial_film\\HPF_Film_60s_3x4.mp4",
+        "absolutePath": "C:\\Users\\USER\\Downloads\\Kinata\\Foldable GOB LED Poster\\figma-dec\\outputs\\commercial_film\\HPF_Film_60s_3x4.mp4",
+        "source": "06_commercial_film_60s",
+        "durationSeconds": 60.0,
+        "frames": 1800,
+        "fps": "30/1",
+        "width": 1080,
+        "height": 1440,
+        "aspectRatio": "3:4",
+        "codec": "h264",
+        "profile": "High",
+        "pixFmt": "yuv420p",
+        "bitRate": 5643519,
+        "sizeBytes": 42326395,
+        "sha256": "4eff087a5ff74842608984c3ad4c27bfcf9a2e1aa3e18a810a8ad76b648c9626",
+        "renderLog": "_work\\render-logs\\60s.json",
+        "verification": "ffprobe metadata, full ffmpeg decode (exit 0, no stderr), and 16 extracted review frames inspected across 0.5-59.5s (opening, fold, connectivity rings at 39.0/39.6/40.5/42.0s, finale at 54.5-59.5s). Temporary PNG/JPG frames were deleted after verification."
+      }
+    ],
+    "renderProtocol": "3-frame PNG sanity check at 2160x2880 (deviceScaleFactor=2) -> 30 FPS capture -> Lanczos downscale to 1080x1440 -> H.264 libx264 -crf 15 -pix_fmt yuv420p. UI hidden with H; film hooks window.__setFilmTime / window.__pauseFilm confirmed (window.__selectFilm is undefined in both films)."
+  },
+  "pass1Fixes": {
+    "versionPinnedImports": "None found in package.json, index.html, or src/**/*.{ts,tsx,js,jsx}.",
+    "typescript": "All five projects pass tsc --noEmit and npm run build; no TS2322 event-handler errors required patching.",
+    "html": [
+      "01_social_studio/index.html: replaced unresolved figma:lang placeholder with lang=\"en\" (title HPF® Social Studio was already set).",
+      "02_brand_kit/index.html: replaced unresolved figma:lang placeholder with lang=\"en\" (title HPF® — Living Brand Kit was already set).",
+      "04_product_microsite/index.html: replaced unresolved figma:lang placeholder with lang=\"en\" (title HPF® Foldable GOB LED Poster — Brighter Together was already set).",
+      "05_commercial_film_30s/index.html: replaced unresolved figma:lang placeholder with lang=\"en\" and figma:title placeholder with HPF® | Smart Display. Powerful Impact. — 30s Film.",
+      "06_commercial_film_60s/index.html: replaced unresolved figma:lang placeholder with lang=\"en\" and figma:title placeholder with HPF® | Foldable GOB LED Poster — 60s Film."
+    ],
+    "filmControlHooks": "Both commercial films expose window.__setFilmTime and window.__pauseFilm; neither has window.__selectFilm. H hides all UI. No source patch was needed for the hooks.",
+    "audit": {
+      "method": "Playwright Chromium (RTX 3050 ANGLE/D3D11 for film pages) against the locally served dist/ builds: passive load checks, interaction suites, responsive-overflow matrix at 390/768/1024/1440, upload/download flows, and a full 0-60s film time sweep in all three aspect ratios.",
+      "bugsFixed": [
+        {
+          "project": "01_social_studio",
+          "file": "src/index.css",
+          "symptom": "Template library cards overlapped: rows 2-6 sat on top of row 1, so most templates could not be clicked.",
+          "cause": "CSS grid auto rows sized the button grid items to ~90px while the cards were ~339px tall.",
+          "fix": "Added grid-auto-rows: max-content to .gallery-grid."
+        },
+        {
+          "project": "02_brand_kit",
+          "file": "src/index.css",
+          "symptom": "At 390px mobile width the hero was 641px wide, clipping the hero artwork/headline and creating 267px of horizontal page overflow.",
+          "cause": ".hero combined aspect-ratio: 3.14 with a mobile min-height (204px) while width was auto, so width was derived from height x aspect ratio instead of the container width.",
+          "fix": "Added width: 100% to .hero; the mobile hero is now 358px wide with zero horizontal overflow."
+        },
+        {
+          "project": "04_product_microsite",
+          "file": "src/index.css",
+          "symptom": "Splicing calculator buttons were visible but mouse clicks were intercepted, leaving the demo wall stuck on 3 Units Square.",
+          "cause": "The .wall::after glow pseudo-element extends 30% below the wall and painted above the non-positioned .choices buttons, capturing pointer events.",
+          "fix": "Added pointer-events: none to .wall::after."
+        },
+        {
+          "project": "06_commercial_film_60s",
+          "file": "src/titles.ts",
+          "symptom": "The 60s film threw IndexSizeError ('arc' radius -83.7 is negative) at t=39.5s, aborting the first 60s render around frame 1185 and breaking playback/scrubbing through 39-40s.",
+          "cause": "Connectivity rings used ((t-40)/2 + i/3) % 1, which is negative for 39 <= t < 40 and produced a negative arc radius.",
+          "fix": "Normalized the loop phase with (((t-40)/2 + i/3) % 1 + 1) % 1. Swept 0-60s at 0.05s/0.1s/0.25s steps in 3:4, 16:9 and 9:16 with zero errors."
+        }
+      ],
+      "expectedBehaviorNotBugs": [
+        "Both film apps ignore H while a modal dialog is open; closing the dialog restores the shortcut.",
+        "01_social_studio ignores H while an input is focused so the letter h can be typed in copy fields.",
+        "60s film t=0 is intentionally black (opening fade-in) and the film fades to black again by t=60.",
+        "04_product_microsite 'Large spliced halls' recommendation intentionally highlights 2 models (index > 2); retail highlights 2 models (index < 2)."
+      ],
+      "testSuites": {
+        "passive": "All five served builds: HTTP 200, lang=en, correct titles, zero console/page errors, zero HTTP >=400 or failed requests, overflowX=0 on desktop.",
+        "interactions": "50/50 checks passed across 01_social_studio, 02_brand_kit, 04_product_microsite, 05_commercial_film_30s and 06_commercial_film_60s.",
+        "deep": "47/47 checks passed (5 apps x 4 viewport overflow matrix plus deeper editor, upload, QR/badge, download, dialog, anchor, mobile navigation and film-control checks).",
+        "hub": "54/54 hub-specific checks passed on port 4180, and the passive/interactions/deep suites were re-run against the hub routes with the same results (see hub.audit)."
+      },
+      "regression": "npx tsc --noEmit and npm run build pass for all five projects; dist/ rebuilt for 01, 02, 04 and 06 after their fixes (05 source unchanged). The 60s film was re-rendered after the titles.ts fix and verified end to end."
+    }
+  }
+}

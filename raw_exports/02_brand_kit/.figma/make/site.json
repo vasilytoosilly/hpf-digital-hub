@@ -1,0 +1,10 @@
+{
+  "description": "An interactive HPF brand portal for teams and partners to explore brand guidelines, test colors and typography, preview mockups, and download approved logo assets.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

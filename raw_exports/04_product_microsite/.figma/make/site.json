@@ -1,0 +1,10 @@
+{
+  "description": "Explore HPF’s Foldable GOB LED Poster with interactive product demos, five-model specs, and a quick quote flow for businesses and AV buyers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

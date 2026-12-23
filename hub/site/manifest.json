@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-23T08:38:21.935Z",
+  "hub": "HPF® Digital Hub",
+  "apps": [
+    {
+      "slug": "poster",
+      "folder": "04_product_microsite",
+      "title": "Product Microsite",
+      "url": "/site/poster/",
+      "files": 17,
+      "bytes": 4858005,
+      "rewrites": {
+        "html": 3,
+        "css": 3,
+        "js": 9
+      },
+      "namespaces": {
+        "favicon.png": "file",
+        "media": "dir",
+        "assets": "dir"
+      },
+      "leftovers": [],
+      "missingLinks": []
+    },
+    {
+      "slug": "studio",
+      "folder": "01_social_studio",
+      "title": "Social Studio",
+      "url": "/site/studio/",
+      "files": 30,
+      "bytes": 1083435,
+      "rewrites": {
+        "html": 3,
+        "css": 5,
+        "js": 5
+      },
+      "namespaces": {
+        "favicon.png": "file",
+        "hpf.png": "file",
+        "products": "dir",
+        "studio.webp": "file",
+        "assets": "dir"
+      },
+      "leftovers": [],
+      "missingLinks": []
+    },
+    {
+      "slug": "brand",
+      "folder": "02_brand_kit",
+      "title": "Living Brand Kit",
+      "url": "/site/brand/",
+      "files": 38,
+      "bytes": 1397746,
+      "rewrites": {
+        "html": 4,
+        "css": 32,
+        "js": 9
+      },
+      "namespaces": {
+        "architecture.webp": "file",
+        "assets": "dir",
+        "favicon.png": "file",
+        "led.webp": "file",
+        "mark.svg": "file",
+        "panel.webp": "file"
+      },
+      "leftovers": [],
+      "missingLinks": []
+    },
+    {
+      "slug": "film/30",
+      "folder": "05_commercial_film_30s",
+      "title": "30s Film Studio",
+      "url": "/site/film/30/",
+      "files": 13,
+      "bytes": 3042051,
+      "rewrites": {
+        "html": 3,
+        "css": 2,
+        "js": 5
+      },
+      "namespaces": {
+        "cover.webp": "file",
+        "favicon.png": "file",
+        "hpf.svg": "file",
+        "silk.webp": "file",
+        "assets": "dir"
+      },
+      "leftovers": [],
+      "missingLinks": []
+    },
+    {
+      "slug": "film/60",
+      "folder": "06_commercial_film_60s",
+      "title": "60s Film Studio",
+      "url": "/site/film/60/",
+      "files": 11,
+      "bytes": 3800554,
+      "rewrites": {
+        "html": 3,
+        "css": 2,
+        "js": 5
+      },
+      "namespaces": {
+        "favicon.png": "file",
+        "hpf.png": "file",
+        "poster.glb.gz": "file",
+        "presence.webp": "file",
+        "silk.webp": "file",
+        "assets": "dir"
+      },
+      "leftovers": [],
+      "missingLinks": []
+    }
+  ]
+}

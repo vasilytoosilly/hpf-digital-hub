@@ -1,0 +1,10 @@
+{
+  "description": "Create on-brand HPF social posts and animated Reels with editable product messaging, flexible layouts, and high-resolution exports.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

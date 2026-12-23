@@ -1,0 +1,10 @@
+{
+  "description": "Create and control a cinematic 3D launch film for HPF’s foldable GOB LED poster, with customizable footage, aspect ratios, timeline, and sound.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

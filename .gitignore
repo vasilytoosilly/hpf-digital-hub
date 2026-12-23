@@ -1,0 +1,17 @@
+# Dependencies & app build outputs (prebuilt hub/site/ is committed for instant hosting)
+**/node_modules/
+raw_exports/*/dist/
+
+# Local-only Figma Make export archives and capture/audit scratch files
+code*.zip
+_work/
+
+# Logs, secrets, and OS/editor clutter
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

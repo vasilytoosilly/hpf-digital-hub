@@ -1,0 +1,10 @@
+{
+  "description": "A director’s studio for previewing and controlling a cinematic HPF Foldable GOB LED Poster launch film, with adjustable formats, timeline controls, and custom screen footage.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
